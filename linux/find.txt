@@ -1,0 +1,44 @@
+man locate
+locate fruits
+man find
+find . -name fruits
+ls fruits
+touch fruits
+find . -name fruits
+
+search for the in the home directory with name called fruits
+find /home -name fruits
+find . -type f fruits
+find . -type d fruits
+
+find . -type f -perm 777
+find . -type f ! -perm 777
+
+chmod u+s f1
+ll f1
+find . -type f -perm 2644
+find . -type f -perm 4644
+
+special perm
+1644
+2644
+4644
+
+create a file f2 and set steaky bit and search for the file
+touch f2
+chmod o+t f2
+ll f2
+find . -type f -perm 1644
+
+search for the file in which owner of the file only have read perm
+
+find . -mtime 5
+find . -mtime +5 -mtime -10
+
+find . -size 50M
+find . -size +10M -size -100M
+
+
+
+ 
+

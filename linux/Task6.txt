@@ -1,0 +1,30 @@
+nmcli connection add con-name Static-Network ifname ens160 type ethernet 
+nmcli connection modify Static-Network ipv4.addresses 192.168.1.110/24 ipv4.gateway 10.10.10.1
+nmcli connection up My-CA2-ClientSide
+nmcli con show
+nmcli dev show
+nmcli connection modify Static-Network ipv6.addresses 2001:db8:0:1::a00:1/64 ipv6.gateway 2001:db8:0:1::1
+nmcli connection modify Static-Network ipv4.dns 8.8.8.8 +ipv4.dns 2.2.2.2.nmcli connection add con-name LPU ifname ens160 type ethernet 
+nmcli connection modify LPU ipv4.addresses 192.168.1.140/24 ipv4.gateway 192.168.1.1 ipv4.dns 8.8.8.8
+rpm -q openssh
+systemctl start sshd
+sytemctl enable sshd
+sytemctl status sshd
+su -
+useradd user1
+useradd user2
+passwd user1
+passwd user2
+ssh user1@192.168.1.140
+vim /etc/ssh/sshd_config
+PermitRootLogin no
+DenyUsers user1
+systemctl restart sshd	
+ssh-keygen
+ssh-copy-id user2@192.168.1.140
+ssh user2@192.168.1.140
+vim /ssh/sshd_config
+Port 2223
+	
+
+

@@ -1,0 +1,58 @@
+        1. sudo hostnamectl set-hostname 12012220
+	2. mkdir ~/permissions-directory
+	3. cd ~/permissions-directory
+	4. mkdir DirA
+	5. touch File1
+	6. ls -ld DirA
+	7. ls -l File1
+	8. chmod 755 ~/permissions-directory
+	9. chmod u=rwx,g=rx,o=rx ~/permissions-directory
+	10. chmod 660 File1
+	11. chmod g+w,o+w,o-x ~/permissions-directory/DirA
+	12. chmod +x ~/permissions-directory/File1
+	13. find ~/ -type f -exec chmod 444 {} +
+	14. umask 027
+	15. umask 025
+	16. sudo chown -R user200:user200 ~/permissions-directory
+	17. ls -l ~/permissions-directory
+	18. echo "This is some data" > main_source_file.txt
+	19. for i in {1..19}; do ln -s main_source_file.txt linked_file_$i.txt; 
+	20. echo "This is updated data" > main_source_file.txt
+	21. touch ~/main_source_file.txt
+	22. date
+	23. date > ~/permissions-directory/File1
+	24. ps u | grep T
+	25. sudo groupadd graphics
+	26. getent group graphics
+	27. cat /etc/group | grep graphics
+	28. sudo groupadd SalesDept
+	29. sudo groupadd MarketingDept
+	30. sudo groupadd FinanceDept
+	31. cat /etc/group | grep SalesDept
+	32. sudo groupmod -n GraphicsDept graphics
+	33. getent group GraphicsDept
+	34. cat /etc/group | grep GraphicsDept
+	35. sudo usermod -aG GraphicsDept kapil
+	36. groups kapil
+	37. sudo groupmod -g 1234 SalesDept
+	38. getent group SalesDept
+	39. cat /etc/group | grep SalesDept
+	40. sudo useradd -m -c "Mike Hussey" -e 2024-12-31 Hussey
+	41. id Hussey
+	42. grep Hussey /etc/passwd
+	43. sudo usermod -l MKHussey Hussey
+	44. sudo usermod -u 1010 MKHussey
+	45. sudo usermod: This command is used to modify user attributes.
+	46. -u 1010: This option specifies the new user ID (UID) for the user.
+	47. id MKHussey
+	48. grep MKHussey /etc/passwd
+	49. sudo usermod -aG GraphicsDept MKHussey
+	50. Copy code
+	51. getent group GraphicsDept
+	52. cat /etc/group | grep GraphicsDept
+	53. sudo usermod -aG GraphicsDept MKHussey
+	54. getent group GraphicsDept
+	55. cat /etc/group | grep GraphicsDept
+	56. sudo groupdel GraphicsDept
+	57. getent group GraphicsDept
+	58. cat /etc/group | grep GraphicsDept

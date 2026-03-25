@@ -1,0 +1,52 @@
+Managing Storage
+primary(1-4)(fdisk,gdisk,parted)
+swap
+LVM
+
+Three steps
+1. creation
+2. format file system (ext4, xfs)
+3. Mounting
+       two ways
+        i. temporary/manually
+        ii. permanent(/etc/fstab)
+1.
+sudo fdisk -l
+lsblk
+fdisk /dev/sdb
+  n --> create new partition
+  d --> delete
+  p --> print / list
+  w  --> write/save the change
+  q --> quite
+
+
+partprobe
+lsblk
+
+2.
+ mkfs.ext4 /dev/sdb1
+ mount what where
+ mkdir /mount123 
+ mount /dev/sdb1 /mount123
+
+partprobe
+mount -a
+lsblk
+
+create a partition of 30 MB using fdisk and format it with type xfs file system and also mount it under /tmp/mnt1
+
+blkid /dev/sdb1 ---UUID
+vim /etc/fstab
+partition name/UUID(/dev/sdb1)   mount123        ext4       defaults 0 0
+blkid /dev/sdb1
+paste uuid  in /etc/fstab
+
+UUID=
+
+partprobe
+lsblk
+
+umount /tmp/mnt1
+partprobe
+lsblk

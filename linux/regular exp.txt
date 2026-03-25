@@ -1,0 +1,32 @@
+1. write the syntax to count no of lines that doesn't begins with lowercase letters.
+		grep -c "^[^a-z]" regexp
+
+
+2. write a syntax to count empty lines within the file.
+	
+		grep -c "^$" regexp
+
+3. write a command to serach for pattern that contain only digits
+		
+		grep -E "^[0-9]+$" regexp
+
+4. write a syntax to search with that start and end with digit
+		
+		grep "^[0-9][A-Z a-z 0-9]*[0-9]$" regexp
+					OR
+		grep "^[0-9].*[0-9]$" regexp
+
+
+5. write a syntax that searches for the pattern which start and end with same digit.
+
+6. write a syntax that searches for blank lines.
+
+grep -n "^$" regexp
+
+7. write a syntax to count line that do not begins with lowercase alphabetes.
+grep -c "^[^a-z]" regexp
+
+
+
+
+

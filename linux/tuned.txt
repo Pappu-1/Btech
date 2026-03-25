@@ -1,0 +1,14 @@
+yum install tuned
+rpm -q tuned
+tuned-adm list
+tuned-adm active
+tuned-adm profile <profilename>
+tuned-adm recommend
+tuned-adm list
+systemctl start tuned
+systemctl enable tuned
+tuned-adm list
+tuned-adm off
+tuned-adm profile network-throughput
+tuned-adm active
+

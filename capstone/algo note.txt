@@ -1,0 +1,13 @@
+in the proposed method section, I am going to explain algorithms that I have used here and how model works.
+
+lets start with the algorithms
+
+1. logistic regression : - Logistic regression is supervised machine learning algo used for binary classification where we use sigmoid function, that takes input as independent variables and produces a probability value between 0 and 1.
+
+2.Random forest classifier - It is kind of a ensamble (combine multiple classifier to solve a complex problem) classifier .it works by creating bootstrap dataset from original dataset then avl tree .
+
+3.support vector classifier - The main objective is to find the optimal hyperplane that separate data family by creating support vector with some margin to classification.
+
+coming to last slide how model works 
+it starts with choosing the dataset , then preprocessing to extract important information then split into 70% train and 30% test data and then feature scaling by removing dominancy of a column then by applying ML algo we comes to know that a person having disease or not , if the person have disease , here we apply best algo for food prediction .
+ 

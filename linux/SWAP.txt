@@ -1,0 +1,67 @@
+SWAP
+1. 
+lsblk
+fdisk /dev/sdb
+n
+
+ID --- 82(linux swap), 83(Linux)
+
+t --- change partition type
+
+w --- save
+
+fdisk -l
+2.
+mkswap -L lpu /dev/sdb3
+mkswap /dev/sdb3
+free
+
+swapon --show
+swapon -a
+swapon /dev/sdb3
+
+swapoff /dev/sdb3 ---deactivate 
+
+3.
+vim /etc/fstab
+
+/dev/sdb3 swap swap defaults 0 0
+
+partprobe
+systemctl daemon-reload
+lsblk
+
+create a partion of size 150 MB of type swap and make it available permanently.
+
+
+LVM
+physical device --> phy vol --> vol group --> logical
+
+pvdisplay
+pcreate /dev/sdb1  /dev/sdb2 /dev/sdb3
+ pvs
+vgs
+vgdisplay
+vgcreate myvg /dev/sdb1 /dev/sdb2
+vgs
+vgextend myvg /dev/sdb3
+vgs
+vgreduce myvg /dev/sdb1
+vgs
+vgrename myvg newvg
+
+lvcreate -n LV1 -L 4M newvg
+lvs
+
+lvcreate -n LV2 -L 7M newvg
+
+lvremove newvg/LV1
+
+vgremove newvg
+pvremove /dev/sdb1 /dev/sdb2 /dev/stb3
+
+create a 500MB vdb2 partition, initialize it for use in lvm, extend vg10 volume group to include this physical volume, and grow the size of lvolext4 online by 500MB ensuring that the underlying file system is also grown to take advantage of new space. You will then shrink the file system size by 900MB, ensuring that lvolext4 is also reduced. You will confirm the new size of the logical volume and the file system.
+
+create new volume group vgexam and
+create logical volume of 1gb name as lv1 exam from vgexam volume group. lv1exam should be formatted with xfs and mounted persistencely  
+

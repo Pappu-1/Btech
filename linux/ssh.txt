@@ -1,0 +1,51 @@
+part1(with passwd)
+
+rpm -q ssh
+yum install openssh-client openssh-server
+systemctl start sshd
+systemctl enable sshd
+systemctl status sshd
+
+
+ssh <username>@<hostname>
+ifconfig
+ssh anil@192.168.x.x
+
+part2(without passwd)
+
+pair of keys------public(id_rsa.pub)
+                  private(id_rsa)
+ssh-keygen
+
+ssh_copy-id anil@192.x.x.x
+
+ssh anil@192.x.x.x
+
+part3
+
+restrict root user to login
+
+vim /etc/ssh/sshd_config
+
+search for permit root user
+i)Root: permitRootLogin: yes to no
+
+ii)user: passwd Authenticaton: yes to no
+
+systemctl restart sshd
+
+
+ls -a
+cd .ssh/
+ssh-keygen
+cd .ssh/
+ls
+ssh-copy-id anil@192.x.x.x
+
+
+
+
+
+
+
+

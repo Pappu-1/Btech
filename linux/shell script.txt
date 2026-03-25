@@ -1,0 +1,214 @@
+vim s1.sh
+chmod +x s1
+./s1
+
+3 types of variable
+
+i. user defined variable >>echo "enter first name"
+  
+  x=10
+  echo "value of x is $x"
+ 
+ii. system defined variable
+    
+    echo $PWD
+    echo $LOGNAME
+    echo $HOSTNAME
+
+iii.  run time variable
+     
+     echo "enter first name"
+     read a
+     echo "My name is $a"
+
+ positional parameter
+
+echo "enter file name"
+touch $1
+echo "enter directory name"
+mkdir $2
+ls -ld $1 $2
+ 
+./s1 mobile iphone
+
+create file cricket within dir games using postional parameter also change the permission to read only.
+vim positional >>>>>>> 
+
+
+
+
+chmod +x positional
+./positional games sports
+ls -d games/
+cd games/
+ll
+
+vim arithmatic
+$(($a + $b))   >>add
+`expr $a - $b` >>sub
+`expr $a \* $b` >>mul
+
+
+> --- -gt
+< --- -lt
+>= --- -ge
+<= --- -le
+== --- -eq
+!= --- -ne
+
+echo $? >>>0 true
+[ 5==5 ]; echo $?
+[ 5 -eq 5 ]; echo $?
+
+file test
+
+-e (exist file and dir both)
+-f (file exist)
+-d (dir)
+-r
+-w
+-x
+-s(size)
+-L(symbolic link)
+
+echo "enter file name"
+read a
+if [ -e $a ]
+then 
+echo "file exist"
+else
+echo "file doesnot exist"
+fi
+
+ln -s mobile mobile-link
+ls -i mobile mobile-link  >>> inode no. 
+
+Logical 
+&& >> and >> -a
+|| >> or >> -o
+
+if[-e $a ] && [ -w $a ]
+then 
+echo "file exist"
+else 
+echo "file not exist"
+fi
+
+mkdir $1
+cd $1
+touch $2
+chmod 444 $2 
+echo "total no. of argument passed are
+
+
+
+LOOPS in shell Script
+
+for i in {1 2 3 4 5}
+do
+  echo "saurav"
+done  
+
+or
+for((i=0;i<=5;i++))
+
+
+while loop
+
+Switch case
+
+echo "Enter choice"
+read i
+case $i in
+
+a|1) echo "sunday";;
+2) echo "monday";;
+3) echo "tuesday";;
+*) echo "wrong choice";;
+
+esac
+
+using case create a file if it enter f then file create if enter d then create dir
+
+echo "Enter choice"
+read i
+case $i in
+
+f*|F*) touch $i;echo "file created";;
+d*|D*) mkdir $i;echo "dir created";;
+
+*) echo "wrong choice";;
+
+esac
+ls
+
+Check argument passed is a file or dir
+
+
+
+write a script that checks wheater the enter user is a valid user
+
+echo "Enter username"
+read a
+if [ $a == $LOGNAME ]
+then 
+echo "valid user"
+else
+echo "invalid user"
+fi
+
+write a script for
+1.dispay hostname 2. file system disk space usage 3. display memory usage 4 list of all logged in users
+5. long information about processes 6. only ip address 7. current time of your system 8. only timezone
+
+
+echo "1. Hostname:"
+hostname
+
+echo "2. File system disk space usage:"
+df -h
+
+echo "3. Memory usage:"
+free -h
+
+echo "4. List of all logged in users:"
+who
+
+echo "5. Long information about processes:"
+ps aux
+
+echo "6. Only IP address:"
+hostname -I
+
+echo "7. Current time of your system:"
+date +%T
+
+echo "8. Only timezone:"
+ timedatectl | grep "Time zone"  
+
+print only username
+create a   network that ask details from user like ip, dns, gate way
+
+echo "1. enter ipaddress:"
+read i
+
+
+echo "2. enter dns:"
+read d
+
+echo "enter gateway:"
+read g
+
+nmcli connection add con-name wired-connection type ethernet ifname enp0s3 ipv4.method manual ipv4.address $i ipv4.gateway $g ipv4.dns $d
+
+
+                                                         
+
+
+
+
+
+
+
+
+ 

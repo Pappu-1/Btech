@@ -1,0 +1,40 @@
+    1  vgcreate vgexam /dev/sda /dev/sdb /dev/sdc
+    2  lsblk
+    3  lvcreate -n lvexam1 -L 700M vgexam
+    4  lvcreate -n lvexam2 -L 1.2G vgexam
+    5  mkfs.xfs /dev/vgexam/lvexam1
+    6  mkdir /mnt/myexam
+    7  mount /dev/vgexam/lvexam1 /mnt/myexam
+    8  lsblk
+    9  vi /etc/fstab
+   10  lsblk
+   11  systemctl deamon-reload
+   12  systemctl daemon-reload
+   13  lsblk
+   14  unmount /mnt/myexam
+   15  unmount /dev/vgexam /mnt/myexam
+   16  umount /dev/vgexam /mnt/myexam
+   17  unmount /dev/vgexam/lvexam1 /mnt/myexam
+   18  umount /dev/vgexam/lvexam1 /mnt/myexam
+   19  lsblk
+   20  vi /etc/fstab 
+   21  systemctl daemon-reload
+   22  mount -a
+   23  lsblk
+   24  lvextend -L +200M /dev/vgexam/lvexam1
+   25  mkswap /dev/sda1
+   26  mkswap /dev/sda
+   27  fdisk /dev/sda
+   28  lsblk
+   30  mkswap /dev/sda1
+   31    wapon /dev/sda1
+   32  mkswap /dev/sda1
+   33  swapon /dev/sda1
+   34  fdisk /dev/sda
+   35  mkswap /dev/sda1
+   36  swapon /dev/sda1
+   37  fdisk -l
+   38  vim /etc/fstab
+   39  systemctl daemon-reload
+   40  fdisk -l
+

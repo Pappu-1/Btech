@@ -1,0 +1,203 @@
+                              linux
+commands
+==>useradd -m test => create a user with the default home directory
+==>echo $XDG_CURRENT_DESKTOP => checking desktop
+
+----uname----
+man uname ===>show all linux command
+umane -s ----> kernal name
+umane -n ----> node name / hostname
+umane -v ----> release version
+
+----cal----
+cal ----> current calender
+cal may or may not require arguments/parameters.
+
+----date---
+date ===> cureent date
+date --date=" 2 year ago" 
+date --date=" 2 year"
+
+---echo---
+echo bydefault print as srting 
+ ex- echo akaks
+     akaks
+     echo "12 13"
+     12 13
+
+----echo -e ---
+echo -e " mss msn\n msjs\v kdjs\c"
+
+---ls---
+ls -t ===> sort file by modification time
+ls -a ===> list all the files along with hidden files
+
+---cat----
+cat m1 m2 m3 ===> read multiple file
+cat -n m1 m2 m3 ===> display content with line number
+cat >m1 ===> create new file and write into it.
+
+----printf---
+specifier
+%s ==> string
+%d ==>integer
+printf "%s\n" "nsxn jsxnx"
+printf "%d\n" 12 23 44
+
+----bc----
+bc command is used for command line calculator.
+
+----who-----
+Who –a for all users 
+Who -b time of last boot
+
+----touch----
+It is used to create a file without any content
+touch m1 m2 m3
+
+----timestamp----
+A timestamp is information associated with a file that identifies an important time in the files history.
+stat m1
+touch -a m1 ==> change access time of m1 file
+touch -m m1 ==> change modification time of m1 file
+touch -d "2002-12-12 12:23" m1 ==> change date of access and modify only in m1 file
+
+----script----
+command in Linux is used to make typescript or record all the terminal activities.
+
+--command--
+to start type script and to stop type exit
+Default name of file is typescript 
+But we can change the name of typescript to any other name by typing the following command 
+mv typescript name of file(say abc)
+Then to display type cat or more abc 
+
+----grep-----
+The grep filter searches a file for a particular pattern of characters, and displays all lines that contain that pattern.
+grep -c "a" m3  ===> find the number of lines that matches the given string/pattern 
+grep -o "nitish" mi  ====> to display only the matched string by using the -o option.
+grep -n "nitish" mi ====> show the line number of file with the line matched.
+-v  ===>  display the lines that are not matched with the specified search sting pattern using the -v option.
+
+----history----
+history ===> return last 500 commands.
+history 5 ==> LAST 5
+history -c ==> clear all history
+
+---copy----
+cp m1 m2 ===> copy m1 to m2
+cp -i m1 m2 ===> overwrite m1 on m2
+cp -r m1.txt aa bb ===> cp a file to multiple directory
+
+----cat----
+cat m.txt m1.txt >m2.txt ===> concatenation of m ,m1 into m2
+cat m.txt >m1.txt ===> copy one file to another with overwriting
+cat m.txt >>m1.txt ===> append a file m with m1.
+
+---tac---
+tac m2.txt ===> print m2.txt in reverse order
+
+----ls -l----
+ls -l ===> to check the permission
+
+---chmod----
+X|X|X  ===> owner|group|others
+4 ==> for read only
+2 ==> for write only
+1 ==> for execute only
+chmod 400 m.txt ====> owner can read m.txt file only
+
+---- chmod(symbolic notation)----
+chmod a-x a.txt ===> deny execute permission to everyone
+chmod a+r a.txt ===> allow read to everyone
+chmod go+rw a.txt ====> read and write permission to group and others
+chmod o=rwx,g=rw,o=x a.txt ===> owner all permission , group read and write permission, others = only execute permission.
+
+----umask----
+Octal value : Permission
+0 : read, write and execute
+1 : read and write
+2 : read and execute
+3 : read only
+4 : write and execute
+5 : write only
+6 : execute only
+7 : no permissions
+
+----chown-----
+use to change ownership permission .
+sudo chown ae gt ===> change ownership permission user to ae of file gt
+sudo chown user gt ===> back permission to user
+sudo chown uid(ae) gt ===> at the place of name , we can use id also
+
+---Special permission----
+
+----wc----
+It is used to find out number of lines, word count, byte and characters count in the files specified in the file arguments.
+By default it displays four-columnar output.
+First column shows number of lines present in a file specified, second column shows number of words present in the file, third column shows number of characters present in file and fourth column itself is the file name which are given as argument.
+
+wc try.txt
+wc -l try.txt t.txt ===> total no. of line in both the file
+wc -w try.txt  ==> print 2 column output - no. of words and file name
+wc -m try.txt ==> display count of characters.
+
+----head---
+head ===> by default top 10.
+head -5 try.txt ==> display top 5 only.
+head -v try.txt ==> data from the specified file is always preceded by its file name. 
+
+---difference between nano and cat---
+nano is an editor that use to create , manuplate etc. BUt cat is not an editor
+nano file_name.sh ---- for shell scripting
+bash with shell scripting print the saved file from shell 
+
+Q1.write a program in shell and print calender 2005 and 2006  useing  and , or operator.
+Q2.write a program in shell and print today's date 
+Q3.write a program in shell on go terminal and use all the flags of echo
+Q4.write a program in shell and use the printf both the shell file name
+
+
+25-01-2024
+Q1.copying the file into multiple folder
+Q2.
+
+
+29|01|2024
+
+links - general pointer that points to files and directories.
+-> two types - 
+1.Hard link - just a copy of original file that serves as a pointer to the same file. if the original file is deleted we can access through the hard links. "ln" command is used.
+  hasrd link is faster than soft link.
+2.soft link - a short pointer file that links to filname to a pathname. it is just shortcut link, "ln-s" command is used.
+
+Q1.create a file hard link and soft link
+Q2.
+
+
+user
+Q1.write a command to create file users raj,rahul,karan,sonia,tina and give passord to each user.
+Q2.display id of each user and rename the user from respective name to something.
+
+01/02/2024
+commands-
+cat /etc/group => to show all the user
+sudo groupadd demo => create a group
+sudo groupadd -g xxxx class => to change id of group class
+sudo groupmod -g xxxx demo1 => changing group id with groupmod
+sudo groupmod -n test demo1 => rename group name using groupmod (-n new_name old_name)
+touch iop => create empty 
+ls -l iop => see the permission
+sudo usermod -a -G second_example_group example_user
+sudo gpasswd -M san,sun,sen newadmin => add multiple user simultaneously
+
+Q1.mange users and group for the create a group and rename it
+Q2.change your host name 
+Q3.create three group tina,rahul,ajay and assign  
+
+08-02-2024
+Q1.use the symbolic notation to manupulate the default permission of a file , a+r,a-x and group user and other
+
+13-02-2024
+1.create a file and a directory in user karan and assign special permission suid and guid for the respective file and the directory.
+2.create dir and three sub dir then parent dir and sub dir must have the same permission.

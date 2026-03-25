@@ -1,0 +1,28 @@
+GUI
+setting>network>ipv4>manual>192.168.1.110>255.255.255.0>192.168.1.1 (static ip)
+dns>8.8.8.8
+applay
+ifconfig
+
+GUI with CLI
+nmtui/nmcli
+
+nmtui
+edit>ethernet connection>manual>addrss>gateway>dns
+activate the connection>deactivate>activate
+
+method----nmcli
+
+device name---ip link show
+nmcli dev show
+nmcli connection show
+
+nmcli connection add con-name wired-connection type ethernet ifname enp0s3 ipv4.method manual ipv4.address 192.168.1.125/24 ipv4.gateway 192.168.1.1 ipv4.dns 8.8.8.8
+
+nmcli connection up wired-connection
+ifconfig
+nmcli connection down wired-connection
+nmcli connection modify wired-connection +ipv4.address 192.168.1.105
+
+
+
